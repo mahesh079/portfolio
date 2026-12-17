@@ -1,12 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Journey</title>
-    <link rel="stylesheet" href="./about.css" />
+    <title>Mahesh Kori — Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Mahesh Kori, a Full Stack Developer with 4+ years of experience building scalable web applications with React.js, Node.js, GraphQL, PostgreSQL, Redis, and RabbitMQ."
+    />
+    <meta name="author" content="Mahesh Kori" />
+    <meta property="og:title" content="Mahesh Kori — Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full Stack Developer with 4+ years of experience in React.js, Node.js, GraphQL, and distributed backend systems."
+    />
+    <meta property="og:type" content="website" />
 
-    <!-- Font Awesome cdn link for icons -->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -14,137 +32,1082 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
+
+    <link rel="stylesheet" href="./styles.css" />
   </head>
-
   <body>
-    <header id="background">
-      <nav id="navbar">
-        <ul id="nav-list">
-          <li>Home</li>
-          <li>About me</li>
-          <li>Contact</li>
-        </ul>
-      </nav>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-      <div id="welcome">
-        Hi Everyone, I am Mahesh. I am glad you landed on this page. Here you
-        can find eveything you need to know about me. I am finding a right
-        company which can value me and I am sure you are the right one. I would
-        be glad to work with you guys. Thank you :)
-      </div>
+    <!-- Ambient Background Glow & Grid -->
+    <div class="bg-ambient" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="site-header" id="top">
+      <nav class="navbar container" aria-label="Primary Navigation">
+        <a href="#top" class="brand">
+          <span class="brand-mark">MK</span>
+          <span class="brand-text">Mahesh Kori</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-menu" id="navMenu">
+          <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#beyond-code">Life</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <div class="nav-actions">
+            <button
+              class="theme-toggle"
+              id="themeToggle"
+              type="button"
+              aria-label="Switch color theme"
+              title="Toggle light/dark mode"
+            >
+              <i class="fa-solid fa-sun" aria-hidden="true"></i>
+            </button>
+            <a
+              href="./Mahesh%20kori%20Resume.docx.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-primary"
+            >
+              <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+              Resume
+            </a>
+          </div>
+        </div>
+      </nav>
     </header>
 
-    <section id="about">
-      <div id="qualifications" class="aboutme">
-        <h1>Qualifications</h1>
-        <ul>
-          <li>
-            Vivekanand education society college of arts science and commerce
-            Chembur Mumbai 400074
-          </li>
-          <li>Bsc computer science (2022) 9.1 CGPA</li>
-        </ul>
-        <h1>Skills</h1>
-        <ul>
-          <li>Html,css, javscript</li>
-          <li>React js</li>
-          <li>Express js</li>
-          <li>MYSQL</li>
-          <li>Mongo DB</li>
-          <li>Python</li>
-          <li>Salesforce admin</li>
-        </ul>
-      </div>
-      <div class="imgslider"></div>
-      <div id="hobbies" class="aboutme">
-        <h1>Hobbies</h1>
-        <ul>
-          <li>1)Playing Badminton</li>
-          <li>2)Staying fit</li>
-        </ul>
-        <div id="hobby-videos">
-          <div><i class="fa-solid fa-arrow-left"></i></div>
-          <video
-            controls
-            src="./media/badminton_video.mp4"
-            id="badminton_video"
-          ></video>
-          <div><i class="fa-solid fa-arrow-right"></i></div>
-        </div>
-      </div>
-    </section>
+    <main>
+      <!-- Hero Section -->
+      <section class="hero section" id="hero">
+        <div class="container hero-grid">
+          <div class="hero-content reveal">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="typedRole">Full Stack Developer</span> · Mumbai, India
+            </div>
+            <h1 class="hero-title">
+              Building scalable <span class="gradient-text">full-stack</span> web
+              systems &amp; modern user experiences.
+            </h1>
+            <p class="hero-subtitle">
+              Hi, I'm <strong>Mahesh Kori</strong> — a Full Stack Developer with
+              <strong>4+ years of experience</strong> designing high-performance
+              applications with <strong>React.js</strong>,
+              <strong>Node.js</strong>, <strong>GraphQL</strong>, and modern
+              distributed databases.
+            </p>
 
-    <section class="exp-main">
-      <h1>Experience</h1>
-      <div class="experience">
-        <div class="experiences exp-1">
-          <h2>Tinkerhat Foundation</h2>
-          <p>Web developer (August 2021 - October 2021)</p>
-          <p>
-            Web developer Intern. Worked as a frontend developer for tinkerhat
-            foundation. Developed a beautiful and interactive web application
-            for tinkerhatfoundation ngo using html css and javascript. Deployed
-            the website on hostinger. www.tinkerhatfoundation.org
-          </p>
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary">
+                Explore Projects
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a
+                href="./Mahesh%20kori%20Resume.docx.pdf"
+                download="Mahesh_Kori_Resume.pdf"
+                class="btn btn-secondary"
+              >
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                Download Resume
+              </a>
+              <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+            </div>
+
+            <div class="hero-socials">
+              <a
+                href="https://www.linkedin.com/in/mahesh-kori-441a59192/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                class="social-link"
+              >
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://github.com/mahesh079"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                class="social-link"
+              >
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </a>
+              <a
+                href="mailto:korimahesh079@gmail.com"
+                aria-label="Email Mahesh Kori"
+                class="social-link"
+              >
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              </a>
+              <a
+                href="tel:+919082158039"
+                aria-label="Call Mahesh Kori"
+                class="social-link"
+              >
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="profile-card">
+              <div class="profile-frame">
+                <img
+                  id="heroPortrait"
+                  src="./media/profile.png"
+                  alt="Mahesh Kori portrait"
+                  class="profile-img"
+                />
+                <div class="portrait-switcher" aria-label="Switch portrait photo">
+                  <button
+                    type="button"
+                    class="portrait-dot active"
+                    data-src="./media/profile.png"
+                    data-pos="center 15%"
+                    aria-label="Main portrait"
+                  ></button>
+                  <button
+                    type="button"
+                    class="portrait-dot"
+                    data-src="./media/IMG_20260911_012117.png"
+                    data-pos="center 18%"
+                    aria-label="Studio portrait"
+                  ></button>
+                  <button
+                    type="button"
+                    class="portrait-dot"
+                    data-src="./media/file_000000007c4c81f889d266714903cd49.png"
+                    data-pos="center 10%"
+                    aria-label="Full suit portrait"
+                  ></button>
+                  <button
+                    type="button"
+                    class="portrait-dot"
+                    data-src="./media/my3.jpg"
+                    data-pos="center 48%"
+                    aria-label="Portrait 4"
+                  ></button>
+                  <button
+                    type="button"
+                    class="portrait-dot"
+                    data-src="./media/my.jpg"
+                    data-pos="center 20%"
+                    aria-label="Beach portrait"
+                  ></button>
+                </div>
+              </div>
+              <div class="profile-meta">
+                <div>
+                  <span class="meta-label">Current Role</span>
+                  <p class="meta-value">Full Stack Developer @ StoreApps</p>
+                </div>
+                <span class="code-badge">React · Node · GraphQL</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="experiences exp-3">
-          <h2>Deloitte Consulting Private Limited</h2>
-          <p>Associate analyst (October 2022 - Current)</p>
-          <p>
-            Worked as a salesforce lightning web components Developer ,Tester
-            and delivered high quality work. Worked with team in Agile model.
-            Performed end to end testing and carried out the development tasks
-            with out any defects. Collaborated with business analyst and helped
-            them to understand business requirement better.Worked with team to
-            develop, enhance and deliver a MERN stack application based on
-            health cloud.
-          </p>
+        <!-- Metrics Strip -->
+        <div class="container metrics-strip reveal">
+          <div class="metric-item">
+            <span class="metric-value">4+</span>
+            <span class="metric-label">Years Experience</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">7</span>
+            <span class="metric-label">Production &amp; AI Projects</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">9.1</span>
+            <span class="metric-label">B.Sc. CS CGPA</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">B2B &amp; B2C</span>
+            <span class="metric-label">SaaS, FinTech &amp; HealthTech</span>
+          </div>
         </div>
-      </div>
-      <div class="exp-image">
-        <h1>Images</h1>
-        <div id="btn-image">
-          <button><i class="fa-solid fa-arrow-left"></i></button>
-          <img src="./media/office1.jpg" alt="" />
-          <button><i class="fa-solid fa-arrow-right"></i></button>
+        <!-- Tech Stack Strip -->
+        <div class="container tech-marquee reveal" aria-label="Core technologies">
+          <div class="marquee-track">
+            <span class="marquee-pill"><i class="fa-brands fa-react" aria-hidden="true"></i> React.js</span>
+            <span class="marquee-pill"><i class="fa-brands fa-node-js" aria-hidden="true"></i> Node.js</span>
+            <span class="marquee-pill"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> GraphQL</span>
+            <span class="marquee-pill"><i class="fa-solid fa-database" aria-hidden="true"></i> PostgreSQL</span>
+            <span class="marquee-pill"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Redis</span>
+            <span class="marquee-pill"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i> RabbitMQ</span>
+            <span class="marquee-pill"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</span>
+            <span class="marquee-pill"><i class="fa-brands fa-python" aria-hidden="true"></i> Python</span>
+            <span class="marquee-pill"><i class="fa-brands fa-salesforce" aria-hidden="true"></i> Salesforce</span>
+            <span class="marquee-pill"><i class="fa-solid fa-leaf" aria-hidden="true"></i> MongoDB</span>
+            <span class="marquee-pill"><i class="fa-solid fa-server" aria-hidden="true"></i> MySQL</span>
+            <span class="marquee-pill"><i class="fa-brands fa-git-alt" aria-hidden="true"></i> Git</span>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="projects">
-      <h1>Projects</h1>
-      <div class="projects description">
-        <div>
-          <button><i class="fa-solid fa-arrow-left"></i></button>
-        </div>
-        <div class="bg-purple">
-          <h1>Pfizer</h1>
-          <p>
-            A customer relationship management application. Built on salesforce
-            using Apex, lwc ,html,css and Amazon web services. Improved the
-            customer experience. Reduced the customer query response time
-          </p>
-        </div>
-        <div class="bg-purple">
-          <h1>Tufts 2.0</h1>
-          <p>
-            An e-commerce health insurance project which enabled the users to
-            purchase a suitable health insurance based on their reuqirements.
-            Consisted of email verification. It was made on MERN stack and
-            salesforce platform using apex,lwc ,html ,css,js.
-          </p>
-        </div>
-        <div>
-          <button><i class="fa-solid fa-arrow-right"></i></button>
-        </div>
-      </div>
+      <!-- About & Education Section -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">01 / About Me</span>
+            <h2 class="section-title">Engineering reliable products end-to-end</h2>
+          </div>
 
-      <div class="projects photos">
-        <div><button><i class="fa-solid fa-arrow-left"></i></button></div>
-        <div><img id="office-images" src="./media/office1.jpg" alt="No Image Found"></div>
-        <div><button><i class="fa-solid fa-arrow-right"></i></button></div>
+          <div class="about-grid">
+            <div class="card about-summary reveal">
+              <h3>Profile Summary</h3>
+              <p>
+                I'm a Full Stack Developer with 4+ years of hands-on experience
+                designing and developing scalable, high-performance web
+                applications using <strong>React.js</strong>,
+                <strong>Node.js</strong>, and modern relational and NoSQL
+                databases.
+              </p>
+              <p>
+                I specialize in building RESTful and GraphQL APIs, architecting
+                data integration pipelines with <strong>Redis</strong> and
+                <strong>RabbitMQ</strong>, optimizing frontend performance, and
+                delivering secure, data-driven solutions across agile teams—with
+                rigorous E2E, unit, and integration testing at every stage.
+              </p>
+              <div class="quick-facts">
+                <div class="fact">
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  <span>Chembur, Mumbai, Maharashtra 400074</span>
+                </div>
+                <div class="fact">
+                  <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                  <span>SaaS Analytics, FinTech, Insurance &amp; Healthcare</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card education-card reveal">
+              <div class="edu-header">
+                <div class="edu-icon">
+                  <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <span class="edu-years">2019 — 2022</span>
+                  <h3>B.Sc. Computer Science</h3>
+                </div>
+              </div>
+              <p class="edu-school">
+                Vivekanand Education Society College of Arts, Science &amp;
+                Commerce
+              </p>
+              <p class="edu-address">Sindhi Society, Chembur, Mumbai 400071</p>
+              <div class="edu-badge-row">
+                <span class="highlight-pill">
+                  <i class="fa-solid fa-award" aria-hidden="true"></i>
+                  9.1 CGPA
+                </span>
+                <span class="highlight-pill">Computer Science</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills & Tools Section -->
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">02 / Technical Stack</span>
+            <h2 class="section-title">Skills &amp; Developer Ecosystem</h2>
+            <p class="section-desc">
+              Technologies and tools I use to architect APIs, responsive
+              interfaces, and distributed production systems.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="card skill-card reveal">
+              <div class="skill-icon">
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+              </div>
+              <h3>Frontend &amp; Languages</h3>
+              <div class="chip-group">
+                <span class="chip">JavaScript</span>
+                <span class="chip">React.js</span>
+                <span class="chip">Python</span>
+                <span class="chip">HTML5</span>
+                <span class="chip">CSS3</span>
+              </div>
+            </article>
+
+            <article class="card skill-card reveal">
+              <div class="skill-icon">
+                <i class="fa-solid fa-server" aria-hidden="true"></i>
+              </div>
+              <h3>Backend &amp; APIs</h3>
+              <div class="chip-group">
+                <span class="chip">Node.js</span>
+                <span class="chip">GraphQL</span>
+                <span class="chip">RESTful APIs</span>
+                <span class="chip">Express.js</span>
+                <span class="chip">Microservices</span>
+              </div>
+            </article>
+
+            <article class="card skill-card reveal">
+              <div class="skill-icon">
+                <i class="fa-solid fa-database" aria-hidden="true"></i>
+              </div>
+              <h3>Databases &amp; Messaging</h3>
+              <div class="chip-group">
+                <span class="chip">PostgreSQL</span>
+                <span class="chip">MySQL</span>
+                <span class="chip">MongoDB</span>
+                <span class="chip">Redis</span>
+                <span class="chip">RabbitMQ</span>
+              </div>
+            </article>
+
+            <article class="card skill-card reveal">
+              <div class="skill-icon">
+                <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+              </div>
+              <h3>Platforms, DevOps &amp; Tools</h3>
+              <div class="chip-group">
+                <span class="chip">Docker</span>
+                <span class="chip">Git</span>
+                <span class="chip">Salesforce</span>
+                <span class="chip">VS Code</span>
+                <span class="chip">ChatGPT</span>
+                <span class="chip">Builder.io</span>
+                <span class="chip">Anti Gravity</span>
+                <span class="chip">MS Word</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section class="section" id="experience">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">03 / Career Journey</span>
+            <h2 class="section-title">Professional Experience</h2>
+          </div>
+
+          <div class="timeline">
+            <!-- StoreApps -->
+            <article class="timeline-item reveal">
+              <div class="timeline-marker"></div>
+              <div class="card timeline-card">
+                <div class="timeline-top">
+                  <div class="timeline-heading">
+                    <span class="company-badge">ST</span>
+                    <div>
+                      <span class="timeline-date">Aug 2025 — Current</span>
+                      <h3>Full Stack Developer</h3>
+                      <p class="company-name">
+                        StoreApps Technologies LLP · Kandivali, Mumbai
+                      </p>
+                    </div>
+                  </div>
+                  <span class="badge-current">Current Role</span>
+                </div>
+
+                <div class="stack-row">
+                  <span class="tech-tag">Node.js</span>
+                  <span class="tech-tag">React.js</span>
+                  <span class="tech-tag">GraphQL</span>
+                  <span class="tech-tag">Redis</span>
+                  <span class="tech-tag">RabbitMQ</span>
+                  <span class="tech-tag">PostgreSQL</span>
+                  <span class="tech-tag">MySQL</span>
+                </div>
+
+                <p class="project-callout">
+                  <strong>Key Project:</strong>
+                  <a
+                    href="https://web.putler.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Putler (web.putler.com)</a
+                  >
+                  (B2B) — SaaS analytics and reporting platform for e-commerce
+                  businesses consolidating multi-channel sales and payment
+                  gateway insights.
+                </p>
+
+                <ul class="exp-bullets">
+                  <li>
+                    Collaborated with the engineering team to architect and
+                    implement data integration pipelines connecting multiple
+                    sources with Putler using Node.js and GraphQL.
+                  </li>
+                  <li>
+                    Developed and integrated APIs for e-commerce and payment
+                    platforms including Shopify, Google Analytics, WooCommerce,
+                    Braintree, and PayPal for seamless data ingestion and
+                    synchronization.
+                  </li>
+                  <li>
+                    Built a prototype AI-powered natural language-to-SQL system
+                    using a local HuggingFace LLM with caching to improve
+                    response efficiency.
+                  </li>
+                  <li>
+                    Developed and optimized dynamic, reusable React.js UI
+                    components to elevate application performance and UX.
+                  </li>
+                  <li>
+                    Contributed to a distributed, production-grade system
+                    utilizing Node.js, MySQL, Redis, RabbitMQ, and PostgreSQL
+                    ensuring scalability, high availability, and data consistency
+                    across microservices.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Wildflower -->
+            <article class="timeline-item reveal">
+              <div class="timeline-marker"></div>
+              <div class="card timeline-card">
+                <div class="timeline-top">
+                  <div class="timeline-heading">
+                    <span class="company-badge">WF</span>
+                    <div>
+                      <span class="timeline-date">Oct 2024 — July 2025</span>
+                      <h3>Full Stack Developer</h3>
+                      <p class="company-name">
+                        Wildflower Business Services Pvt Ltd · Prabhadevi, Mumbai
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stack-row">
+                  <span class="tech-tag">Node.js</span>
+                  <span class="tech-tag">React.js</span>
+                  <span class="tech-tag">MySQL</span>
+                  <span class="tech-tag">REST APIs</span>
+                </div>
+
+                <p class="project-callout">
+                  <strong>Key Projects:</strong> Mutual Funds App (B2C) &amp;
+                  Insurance App (B2C) — Web applications enabling bank customers
+                  to buy and sell Mutual Funds and purchase Insurance policies.
+                </p>
+
+                <ul class="exp-bullets">
+                  <li>
+                    Integrated products and systems with partners in Health
+                    Insurance, Vehicle Insurance, and Mutual Funds while
+                    ensuring robust performance and industry compliance.
+                  </li>
+                  <li>
+                    Developed and optimized dynamic, reusable React.js UI
+                    components enhancing performance and user experience.
+                  </li>
+                  <li>
+                    Implemented and maintained RESTful APIs using Node.js and
+                    MySQL, enabling seamless communication and data consistency
+                    across integrated platforms.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Deloitte -->
+            <article class="timeline-item reveal">
+              <div class="timeline-marker"></div>
+              <div class="card timeline-card">
+                <div class="timeline-top">
+                  <div class="timeline-heading">
+                    <span class="company-badge">DL</span>
+                    <div>
+                      <span class="timeline-date">Oct 2022 — Sep 2024</span>
+                      <h3>Associate Analyst</h3>
+                      <p class="company-name">
+                        Deloitte Consulting Pvt Ltd · Powai, Mumbai
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stack-row">
+                  <span class="tech-tag">React.js</span>
+                  <span class="tech-tag">Salesforce</span>
+                  <span class="tech-tag">MERN Stack</span>
+                  <span class="tech-tag">Sales Cloud</span>
+                </div>
+
+                <p class="project-callout">
+                  <strong>Key Projects:</strong> Tufts 2.0 (B2C) on Salesforce
+                  for personalized insurance plan selection &amp; Polaris (B2C) on
+                  MERN stack managing Patient, Doctor, and Hospital workflows.
+                </p>
+
+                <ul class="exp-bullets">
+                  <li>
+                    Worked on React.js and created user-friendly interfaces in
+                    close collaboration with the design team.
+                  </li>
+                  <li>
+                    Operated in an Agile delivery model alongside clients and
+                    business analysts to understand and fulfill business
+                    requirements.
+                  </li>
+                  <li>
+                    Worked on Salesforce, learning Sales Cloud concepts and
+                    end-to-end sales workflows.
+                  </li>
+                  <li>
+                    Performed E2E testing, Unit testing, and Integration testing,
+                    identifying major defects and improving application
+                    performance.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Evolve Floor -->
+            <article class="timeline-item reveal">
+              <div class="timeline-marker"></div>
+              <div class="card timeline-card">
+                <div class="timeline-top">
+                  <div class="timeline-heading">
+                    <span class="company-badge">EF</span>
+                    <div>
+                      <span class="timeline-date">Jan 2022 — May 2022</span>
+                      <h3>Backend Developer Intern</h3>
+                      <p class="company-name">Evolve Floor · Andheri, Mumbai</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stack-row">
+                  <span class="tech-tag">Node.js</span>
+                  <span class="tech-tag">React.js</span>
+                  <span class="tech-tag">REST APIs</span>
+                </div>
+
+                <p class="project-callout">
+                  <strong>Key Project:</strong> Boho (B2B) — E-commerce web
+                  application built on Node.js and React.js for architects and
+                  designers to discover flooring sheets and carpets.
+                </p>
+
+                <ul class="exp-bullets">
+                  <li>
+                    Developed backend APIs for an e-commerce application using
+                    Node.js.
+                  </li>
+                  <li>
+                    Collaborated with the frontend team to refine features and
+                    application quality.
+                  </li>
+                  <li>
+                    Analyzed business requirements and created comprehensive
+                    documentation covering the application lifecycle.
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">04 / Selected Work</span>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-desc">
+              Production platforms and engineering prototypes spanning SaaS
+              analytics, AI querying, FinTech, Insurance, and Healthcare.
+            </p>
+          </div>
+
+          <div class="filter-bar reveal" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all" type="button">
+              All Projects
+            </button>
+            <button class="filter-btn" data-filter="saas" type="button">
+              SaaS &amp; AI
+            </button>
+            <button class="filter-btn" data-filter="fintech" type="button">
+              FinTech &amp; Insurance
+            </button>
+            <button class="filter-btn" data-filter="health-b2b" type="button">
+              Healthcare &amp; B2B
+            </button>
+          </div>
+
+          <div class="projects-grid">
+            <!-- Putler -->
+            <article class="card project-card reveal" data-category="saas">
+              <div class="project-card-top">
+                <span class="project-type">B2B SaaS · StoreApps</span>
+                <a
+                  href="https://web.putler.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-ext"
+                  aria-label="Visit Putler"
+                >
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </div>
+              <h3>Putler Analytics Platform</h3>
+              <p>
+                SaaS analytics and reporting tool for e-commerce businesses.
+                Consolidates multi-channel data from Shopify, WooCommerce, Google
+                Analytics, Braintree, and PayPal into real-time revenue,
+                customer, and product insights.
+              </p>
+              <div class="stack-row">
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">GraphQL</span>
+                <span class="tech-tag">Redis</span>
+                <span class="tech-tag">RabbitMQ</span>
+                <span class="tech-tag">PostgreSQL</span>
+              </div>
+            </article>
+
+            <!-- AI NL-to-SQL -->
+            <article class="card project-card reveal" data-category="saas">
+              <div class="project-card-top">
+                <span class="project-type">AI Prototype · StoreApps</span>
+                <span class="project-badge-icon">
+                  <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                </span>
+              </div>
+              <h3>Natural Language-to-SQL Engine</h3>
+              <p>
+                AI-powered prototype built using a local HuggingFace LLM,
+                enabling users to query structured databases in plain English
+                with a caching layer engineered to boost response speed.
+              </p>
+              <div class="stack-row">
+                <span class="tech-tag">Python / LLM</span>
+                <span class="tech-tag">HuggingFace</span>
+                <span class="tech-tag">SQL</span>
+                <span class="tech-tag">Caching</span>
+              </div>
+            </article>
+
+            <!-- Mutual Funds App -->
+            <article class="card project-card reveal" data-category="fintech">
+              <div class="project-card-top">
+                <span class="project-type">B2C FinTech · Wildflower</span>
+              </div>
+              <h3>Mutual Funds App</h3>
+              <p>
+                Banking customer web platform allowing users to buy and sell
+                Mutual Funds seamlessly with partner system integrations,
+                industry-compliant APIs, and responsive React.js UI components.
+              </p>
+              <div class="stack-row">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">REST APIs</span>
+              </div>
+            </article>
+
+            <!-- Insurance App -->
+            <article class="card project-card reveal" data-category="fintech">
+              <div class="project-card-top">
+                <span class="project-type">B2C InsurTech · Wildflower</span>
+              </div>
+              <h3>Insurance Marketplace App</h3>
+              <p>
+                Web application enabling bank customers to explore and purchase
+                Health and Vehicle Insurance through compliant third-party
+                partner integrations and reliable Node.js/MySQL backend flows.
+              </p>
+              <div class="stack-row">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">MySQL</span>
+              </div>
+            </article>
+
+            <!-- Tufts 2.0 -->
+            <article class="card project-card reveal" data-category="fintech">
+              <div class="project-card-top">
+                <span class="project-type">B2C Insurance · Deloitte</span>
+              </div>
+              <h3>Tufts 2.0</h3>
+              <p>
+                Salesforce-powered health insurance application allowing
+                customers to compare and select tailored insurance plans, backed
+                by thorough E2E, unit, and integration testing.
+              </p>
+              <div class="stack-row">
+                <span class="tech-tag">Salesforce</span>
+                <span class="tech-tag">Sales Cloud</span>
+                <span class="tech-tag">React.js</span>
+              </div>
+            </article>
+
+            <!-- Polaris -->
+            <article class="card project-card reveal" data-category="health-b2b">
+              <div class="project-card-top">
+                <span class="project-type">B2C HealthTech · Deloitte</span>
+              </div>
+              <h3>Polaris Healthcare Portal</h3>
+              <p>
+                Full-stack MERN web application designed to streamline and
+                manage interactions and workflows between Patients, Doctors, and
+                Hospitals.
+              </p>
+              <div class="stack-row">
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">Express.js</span>
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Node.js</span>
+              </div>
+            </article>
+
+            <!-- Boho -->
+            <article class="card project-card reveal" data-category="health-b2b">
+              <div class="project-card-top">
+                <span class="project-type">B2B E-Commerce · Evolve Floor</span>
+              </div>
+              <h3>Boho Architecture Supply</h3>
+              <p>
+                B2B e-commerce platform built for architects and interior
+                designers to discover and source flooring sheets and carpets,
+                powered by custom Node.js APIs and React.js.
+              </p>
+              <div class="stack-row">
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">REST APIs</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Beyond Code / Life & Media Section -->
+      <section class="section" id="beyond-code">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">05 / Beyond Code</span>
+            <h2 class="section-title">Team Moments, Fitness &amp; Badminton</h2>
+            <p class="section-desc">
+              Outside of shipping code, I stay active on the badminton court,
+              focus on fitness, and enjoy team milestones and travel.
+            </p>
+          </div>
+
+          <div class="beyond-grid">
+            <!-- Gallery Carousel -->
+            <div class="card media-card reveal">
+              <div class="media-card-header">
+                <h3>Moments &amp; Team Gallery</h3>
+                <div class="carousel-controls">
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    id="galleryPrev"
+                    aria-label="Previous photo"
+                  >
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                  </button>
+                  <span id="galleryCounter" class="counter-text">1 / 6</span>
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    id="galleryNext"
+                    aria-label="Next photo"
+                  >
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="gallery-stage">
+                <img
+                  id="galleryImage"
+                  src="./media/IMG-20260311-WA0001.jpg"
+                  alt="Mahesh Kori team celebration"
+                  loading="lazy"
+                />
+                <button
+                  type="button"
+                  class="lightbox-trigger"
+                  id="openLightbox"
+                  aria-label="Open photo fullscreen"
+                  title="View fullscreen"
+                >
+                  <i class="fa-solid fa-expand" aria-hidden="true"></i>
+                </button>
+                <p id="galleryCaption" class="gallery-caption">
+                  Team trip departure — New Delhi Station
+                </p>
+              </div>
+              <div class="gallery-thumbs" id="galleryThumbs"></div>
+            </div>
+
+            <!-- Badminton Video Card -->
+            <div class="card media-card reveal">
+              <div class="media-card-header">
+                <h3>Badminton &amp; Fitness</h3>
+                <div class="video-tabs" role="tablist" aria-label="Badminton clips">
+                  <button
+                    type="button"
+                    class="video-tab active"
+                    data-video="./media/badminton_video.mp4"
+                  >
+                    Clip 1
+                  </button>
+                  <button
+                    type="button"
+                    class="video-tab"
+                    data-video="./media/badminton_video2.mp4"
+                  >
+                    Clip 2
+                  </button>
+                </div>
+              </div>
+              <div class="video-wrapper">
+                <video
+                  id="badmintonVideo"
+                  controls
+                  preload="metadata"
+                  playsinline
+                  src="./media/badminton_video.mp4"
+                ></video>
+              </div>
+              <div class="hobby-tags">
+                <span class="highlight-pill">
+                  <i class="fa-solid fa-table-tennis-paddle-ball" aria-hidden="true"></i>
+                  Playing Badminton
+                </span>
+                <span class="highlight-pill">
+                  <i class="fa-solid fa-dumbbell" aria-hidden="true"></i>
+                  Staying Fit
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">06 / Contact</span>
+            <h2 class="section-title">Let's build something impactful</h2>
+            <p class="section-desc">
+              Open to Full Stack Engineering opportunities, architecture
+              discussions, and challenging product builds.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-cards reveal">
+              <div class="card contact-item">
+                <div class="contact-icon">
+                  <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </div>
+                <div class="contact-info">
+                  <span class="meta-label">Email</span>
+                  <a href="mailto:korimahesh079@gmail.com">
+                    korimahesh079@gmail.com
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  class="icon-btn copy-btn"
+                  data-copy="korimahesh079@gmail.com"
+                  aria-label="Copy email address"
+                  title="Copy email"
+                >
+                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div class="card contact-item">
+                <div class="contact-icon">
+                  <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                </div>
+                <div class="contact-info">
+                  <span class="meta-label">Phone</span>
+                  <a href="tel:+919082158039">+91 9082158039</a>
+                </div>
+                <button
+                  type="button"
+                  class="icon-btn copy-btn"
+                  data-copy="9082158039"
+                  aria-label="Copy phone number"
+                  title="Copy phone"
+                >
+                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div class="card contact-item">
+                <div class="contact-icon">
+                  <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                </div>
+                <div class="contact-info">
+                  <span class="meta-label">LinkedIn</span>
+                  <a
+                    href="https://www.linkedin.com/in/mahesh-kori-441a59192/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    linkedin.com/in/mahesh-kori-441a59192
+                  </a>
+                </div>
+              </div>
+
+              <div class="card contact-item">
+                <div class="contact-icon">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                </div>
+                <div class="contact-info">
+                  <span class="meta-label">GitHub</span>
+                  <a
+                    href="https://github.com/mahesh079"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    github.com/mahesh079
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <form class="card contact-form reveal" id="contactForm">
+              <h3>Send a Quick Message</h3>
+              <p class="form-note">
+                Compose your message below — clicking send opens your default
+                email client pre-addressed to Mahesh.
+              </p>
+              <div class="form-group">
+                <label for="senderName">Your Name</label>
+                <input
+                  type="text"
+                  id="senderName"
+                  name="name"
+                  placeholder="Jane Doe"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="senderSubject">Subject</label>
+                <input
+                  type="text"
+                  id="senderSubject"
+                  name="subject"
+                  placeholder="Full Stack Developer Opportunity"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="senderMessage">Message</label>
+                <textarea
+                  id="senderMessage"
+                  name="message"
+                  rows="4"
+                  placeholder="Hi Mahesh, I saw your portfolio and..."
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                Open Email Draft
+              </button>
+              <p class="form-feedback" id="formFeedback" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          &copy; <span id="currentYear"></span> <strong>Mahesh Kori</strong> ·
+          Built with HTML, CSS &amp; Vanilla JS
+        </p>
+        <a href="#top" class="back-to-top">
+          Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+        </a>
       </div>
-    </section>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Gallery Lightbox Modal -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo viewer"
+      hidden
+    >
+      <button
+        type="button"
+        class="lightbox-close"
+        id="lightboxClose"
+        aria-label="Close fullscreen view"
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="lightbox-nav lightbox-prev"
+        id="lightboxPrev"
+        aria-label="Previous photo"
+      >
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <figure class="lightbox-content">
+        <img id="lightboxImg" src="" alt="" />
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <button
+        type="button"
+        class="lightbox-nav lightbox-next"
+        id="lightboxNext"
+        aria-label="Next photo"
+      >
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <script src="./script.js"></script>
   </body>
 </html>
